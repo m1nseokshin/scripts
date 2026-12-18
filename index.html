@@ -43,6 +43,24 @@ body{display:grid;grid-template-rows:40vh minmax(0,1fr) auto;grid-template-rows:
   #nav svg,#nav #next svg{width:24px;height:24px}
   #nav #next small{font-size:14px}
 }
+/* 아이폰: 다이내믹 아일랜드·홈 막대 자리를 비운다 */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+/* 휴대폰 가로: 왼쪽 장표, 오른쪽 대본과 단추 */
+@media(orientation:landscape) and (max-height:520px){
+  body{grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"top mid" "top nav"}
+  #top{grid-area:top;border-bottom:0;border-right:1px solid var(--line)}
+  #mid{grid-area:mid;padding:10px 16px 8px}
+  #nav{grid-area:nav;gap:8px;padding:0 12px calc(8px + env(safe-area-inset-bottom));grid-template-columns:1fr 2fr}
+  #head{gap:8px;padding-bottom:7px}
+  #num{font-size:22px}
+  #num i,#ttl,#mode{font-size:14px}
+  #mode{padding:6px 10px}
+  #box{padding-top:10px}
+  #nav button{height:58px;border-radius:16px}
+  #nav #prev,#nav #next{font-size:20px;gap:3px;padding:8px 12px}
+  #nav svg,#nav #next svg{width:20px;height:20px}
+  #nav #next small{font-size:12px;max-height:1.3em}
+}
 </style></head><body>
 <div id="top"><iframe id="deck" src="/data_final/index.html?lite#1" title="발표 장표" tabindex="-1"></iframe><div class="hit" id="hit"></div><div id="pop"></div></div>
 <main id="mid"><div id="head"><span id="num"></span><span id="ttl"></span><button id="mode" type="button" aria-pressed="false">상세 대본</button></div><div id="box"><div id="txt"></div></div></main>
